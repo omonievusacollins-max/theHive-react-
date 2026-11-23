@@ -1,4 +1,6 @@
 import {createContext, useContext ,useState, useEffect} from 'react';
+import {buildLineId} from '../Utils/buildLineId'
+
 const CartContext = createContext(null)
 
 
@@ -16,14 +18,16 @@ export function CartProvider({children}){
   }, [cart])
   
   const addToCart = (item) => {
-    console.log("addToCart called with", item)
     const line = {
       itemId: item.id,
       name: item.name,
       price: item.price,
       category: item.category,
       qty: 1,
-      lineId: `${item.id}|||`
+      spice: null,
+      extra: [],
+      note: '',
+      lineId: buildLineId(item.id)
     }
     
     setCart(prev =>{

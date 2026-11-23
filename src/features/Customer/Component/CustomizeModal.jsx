@@ -5,22 +5,38 @@ import Button from './Button'
 // Context
 import {useCart} from '../../../Context/CartProvider'
 //hook
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 // Utils
 import { capitalizeWords } from '../../../Utils/capitalizeFirstWords.js';
 
 function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, extras, qty}){
   
-  // USESTATES
+  // STATES AND HOOKS
   const {cart, removeLine} = useCart();
   const [spice, setSpice] = useState('no spice');
+  const [activeExtra, setActiveExtra] = useState({});
+  const toggle = (id) => {
+    setActiveExtra((prev) => ({...prev, [id] : !prev[id]}))
+  };
+  const [note, setNote] = useState('')
   
-  const extraList = extras[selectedLine.category] || []
+  useEffect(()=> {
+    setActiveExtra({})
+    setNote('')
+    setSpice('no spice')
+  }, [selectedLine])
+  
+  const save = (id)=> {
+    console.log(activeExtra)
+  }
+  
+  const extraList = extras[selectedLine.category] || [];
+  
   return (
     <div className= {openModal === "closed" ? "customizeModal" : "customizeModal openSheet"}>
       <header>
         <div className="imgContainer">
-        <img src="/assets/burgerIcon.svg"/>
+          <img src="/assets/burgerIcon.svg"/>
         </div>
         <div>
           <h3>{capitalizeWords(modalHeader)}</h3>
@@ -42,16 +58,16 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
         <div className="extra">
         <p>Add extra</p>
         {extraList.map(extra => (
-          <div key={extra.id}>{capitalizeWords(extra.name)}
-          <img src="/assets/blackCheck.svg" alt="check"/>
+          <div key={extra.id} className={activeExtra[extra.id] ? 'activeExtra' : ''} onClick={()=> {toggle(extra.id); (activeExtra[extra.id])}}>{capitalizeWords(extra.name)}
+          <img src={activeExtra[extra.id] ? "/assets/whiteCheck.svg" :"/assets/blackCheck.svg"} alt="check"/>
           </div>
         ))}
         </div>
       )}
       
       <label for="kitchenNote" id="kitchenNote">Note for the kitchen</label>
-      <input type="text" placeholder="e.g wrap the extra turkey seperately" className="kitchenNote"/>
-      <Button text={'Save Changes'}/>
+      <input type="text" placeholder="e.g wrap the extra turkey seperately" className="kitchenNote" onChange={(e) => setNote(e.target.value)} value={note}/>
+      <Button text={'Save Changes'} onClick={()=> save(selectedLine.lineId)}/>
       <Button text={'Delete'} style={{backgroundColor: 'var(--grey,)', color: 'black',}} onClick={()=> {removeLine(selectedLine.lineId); setOpenModal('closed')}}/>
 
     </div>

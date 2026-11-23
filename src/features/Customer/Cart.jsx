@@ -31,7 +31,6 @@ function Cart(){
   function clearCart(){
     localStorage.removeItem('hive-cart')
     cart.length = 0
-    console.log(cart.length)
   }
   // STATES CREATED
   // State to manage Customized modal
