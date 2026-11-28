@@ -24,7 +24,7 @@ function Cart(){
   // Mathematics SubTotal, Total, Qty, and more
   const extras = useExtras()
   
-  const {cart, updateQty} = useCart();
+  const {cart, updateQty, updateLine} = useCart();
   const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
   
   //Clear cart

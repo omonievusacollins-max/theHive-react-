@@ -25,13 +25,14 @@ export function CartProvider({children}){
       category: item.category,
       qty: 1,
       spice: null,
-      extra: [],
+      extras: [],
       note: '',
       lineId: buildLineId(item.id)
     }
     
     setCart(prev =>{
       const alreadyInCart = prev.some(e => e.lineId === line.lineId);
+      console.log(`prev: ${prev}`)
       if(alreadyInCart){
         return prev.map(l => l.lineId === line.lineId ? {...l, qty: l.qty + 1} : l)
       }else{
@@ -45,6 +46,22 @@ export function CartProvider({children}){
         return prev.map(l => l.lineId === lineId ? {...l, qty: newQty} : l);
       })
     }
+  // Updates item line amd merges similar lines when customized
+  const updateLine = (lineId, choices) => {
+    setCart(prev => {
+      const oldLine = prev.find(item => item.lineId === lineId)
+      if(!oldLine) return prev
+      const newId = buildLineId(oldLine.itemId, choices)
+      const twin = prev.find(item => item.lineId === newId)
+      if(twin){
+        return prev.filter(item => item.lineId === oldLine)
+      }else{
+        return prev.map(item => item.qty = oldLine.qty)
+        .filter(item => item.lineId != oldLine)
+      }
+      
+    })
+  }
   
   const removeLine = (lineId) => {
     setCart(prev=> prev.filter(l => l.lineId !== lineId))
@@ -52,7 +69,7 @@ export function CartProvider({children}){
   
   
   return(
-  <CartContext.Provider value={{cart, setCart, addToCart, updateQty, removeLine}}>
+  <CartContext.Provider value={{cart, setCart, addToCart, updateQty, removeLine, updateLine}}>
     {children}
   </CartContext.Provider>
   )

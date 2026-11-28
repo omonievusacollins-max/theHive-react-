@@ -8,11 +8,12 @@ import {useCart} from '../../../Context/CartProvider'
 import {useState, useEffect} from 'react';
 // Utils
 import { capitalizeWords } from '../../../Utils/capitalizeFirstWords.js';
+import Rough from './Rough'
 
 function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, extras, qty}){
   
   // STATES AND HOOKS
-  const {cart, removeLine} = useCart();
+  const {cart, removeLine, updateLine} = useCart();
   const [spice, setSpice] = useState('no spice');
   const [activeExtra, setActiveExtra] = useState({});
   const toggle = (id) => {
@@ -26,11 +27,20 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
     setSpice('no spice')
   }, [selectedLine])
   
-  const save = (id)=> {
-    console.log(activeExtra)
-  }
-  
   const extraList = extras[selectedLine.category] || [];
+  
+  function handleSave(){
+    const chosenExtras = extraList.filter(extra => activeExtra[extra.id] === true)
+        .map(item => ({
+          id: item.id,
+          name: item.name,
+          price: item.price
+        }));
+        console.log(extras[selectedLine.category])
+        updateLine(selectedLine.lineId,{spice: spice==='no spice' ? null : spice, extras: chosenExtras, note: note})
+        console.log(chosenExtras)
+        setOpenModal('closed')
+  }
   
   return (
     <div className= {openModal === "closed" ? "customizeModal" : "customizeModal openSheet"}>
@@ -67,7 +77,8 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
       
       <label for="kitchenNote" id="kitchenNote">Note for the kitchen</label>
       <input type="text" placeholder="e.g wrap the extra turkey seperately" className="kitchenNote" onChange={(e) => setNote(e.target.value)} value={note}/>
-      <Button text={'Save Changes'} onClick={()=> save(selectedLine.lineId)}/>
+      <Button text={'Save Changes'} onClick={()=> handleSave()}
+      />
       <Button text={'Delete'} style={{backgroundColor: 'var(--grey,)', color: 'black',}} onClick={()=> {removeLine(selectedLine.lineId); setOpenModal('closed')}}/>
 
     </div>
