@@ -48,20 +48,30 @@ export function CartProvider({children}){
     }
   // Updates item line amd merges similar lines when customized
   const updateLine = (lineId, choices) => {
-    setCart(prev => {
-      const oldLine = prev.find(item => item.lineId === lineId)
-      if(!oldLine) return prev
-      const newId = buildLineId(oldLine.itemId, choices)
-      const twin = prev.find(item => item.lineId === newId)
-      if(twin){
-        return prev.filter(item => item.lineId === oldLine)
-      }else{
-        return prev.map(item => item.qty = oldLine.qty)
-        .filter(item => item.lineId != oldLine)
-      }
+    setCart(prev => prev.map(item => item.lineId === lineId ? ({...item, ...choices, lineId: buildLineId(item.itemId, choices)}) : item)
+    
+    )
+    //console.log(`cartty: ${JSON.stringify(cart)}`)
+    //console.log(cart.length)
+    //console.log(lineId)
+    
+    // setCart(prev => {
+    //   prev.map(item => item => item.lineId === lineId ? ({...lineId, ...choices}) : item)
+    //   const oldLine = prev.find(item => item.lineId === lineId)
+    //   if(!oldLine) return prev
+    //   const newId = buildLineId(oldLine.itemId, choices)
+    //   const twin = prev.find(item => item.lineId === newId)
+    //   if(twin){
+    //     return prev.filter(item => item.lineId === oldLine)
+    //   }else{
+    //     return prev.map(item => item.qty = oldLine.qty)
+    //     .filter(item => item.lineId != oldLine)
+    //   }
+    //   console.log(`newId:${newId}`)
       
-    })
+    // })
   }
+  // console.log(`cart: ${JSON.stringify(cart)}`)
   
   const removeLine = (lineId) => {
     setCart(prev=> prev.filter(l => l.lineId !== lineId))

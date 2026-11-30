@@ -22,9 +22,9 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
   const [note, setNote] = useState('')
   
   useEffect(()=> {
-    setActiveExtra({})
-    setNote('')
-    setSpice('no spice')
+    setActiveExtra(Object.fromEntries((selectedLine?.extras ?? []).map(extra => [extra.id, true])))
+    setNote(selectedLine?.note ?? '')
+    setSpice(selectedLine?.spice ?? 'no spice')
   }, [selectedLine])
   
   const extraList = extras[selectedLine.category] || [];
@@ -36,11 +36,12 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
           name: item.name,
           price: item.price
         }));
-        console.log(extras[selectedLine.category])
-        updateLine(selectedLine.lineId,{spice: spice==='no spice' ? null : spice, extras: chosenExtras, note: note})
-        console.log(chosenExtras)
+        const newLine = updateLine(selectedLine.lineId,{spice: spice==='no spice' ? null : spice, extras: chosenExtras, note: note})
+        // console.log(`newLine: ${newLine}`)
         setOpenModal('closed')
+        //console.log(`spice: ${spice}`)
   }
+  //console.log(cart)
   
   return (
     <div className= {openModal === "closed" ? "customizeModal" : "customizeModal openSheet"}>
