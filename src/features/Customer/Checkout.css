@@ -40,8 +40,6 @@
   flex-direction: column;
   width: calc(100% - 20px);
   margin: 10px auto;
-/*   align-items: center;
-justify-content: center; */
 }
 
 .inputContainer input{

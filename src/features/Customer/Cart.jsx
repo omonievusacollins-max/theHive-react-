@@ -19,13 +19,13 @@ import {useCart} from '../../Context/CartProvider'
 
 // Utils
 import { capitalizeWords } from '../../Utils/capitalizeFirstWords.js';
+import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal} from  '../../Utils/cartMath.js'
 
 function Cart(){
   // Mathematics SubTotal, Total, Qty, and more
   const extras = useExtras()
   
   const {cart, updateQty, updateLine} = useCart();
-  const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
   
   //Clear cart
   function clearCart(){
@@ -38,6 +38,7 @@ function Cart(){
   const [line, setLine] = useState('')
   const [modalItem, setModalItem] = useState('')
   const [extraQty, setExtraQty] = useState(1); // This is for customize modal
+  
   // Empty cart
   if(cart.length === 0){
     return (
@@ -73,16 +74,16 @@ function Cart(){
           <p>Summary</p>
           <div className="subtotalContainer">
             <p>SubTotal</p>
-            <p>N{subtotal}</p>
+            <p>N{cartSubtotal(cart)}</p>
           </div>
           <div className="extrasContainer">
             <p>Extras</p>
-            <p>N1,500</p>
+            <p>{cartExtraTotal(cart)}</p>
           </div>
           <hr className="hr"/>
           <div className="totalContainer">
             <p>Total</p>
-            <p>N{subtotal + 1500}</p>
+            <p>N{cartTotal(cart)}</p>
           </div>
         </div>
       </div>

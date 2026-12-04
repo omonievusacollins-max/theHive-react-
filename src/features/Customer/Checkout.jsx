@@ -24,6 +24,9 @@ const icons = {
   forwardArrow: '/assets/arrowRight.svg'
 }
 
+// Utils
+import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal} from  '../../Utils/cartMath.js'
+
 function Checkout(){
   const [orderType, setOrderType] = usePersistenceState("pickup", []);
   const {cart, updateQty, removeLine} = useCart()
@@ -111,7 +114,7 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
       <div className="calcPrice">
         <div>
           <p>Subtotal</p>
-          <p>N{subtotal}</p>
+          <p>N{cartSubtotal(cart)}</p>
         </div>
         <hr/>
         <div>
@@ -120,11 +123,11 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
         </div>
         <div>
           <p>Extras</p>
-          <p>N1500</p>
+          <p>{cartExtraTotal(cart)}</p>
         </div>
         <div>
           <p>Total</p>
-          <p>N20500</p>
+          <p>{cartTotal(cart)}</p>
         </div>
       </div>
       
