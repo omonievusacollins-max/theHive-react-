@@ -95,6 +95,9 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
                     <option>Ekosodin - N1500</option>
                     <option>Uniben - 1000</option>
                   </select>
+                  {
+                    
+                  }
                 </div>
               </div>
               <input type="text" placeholder='Adress'/>

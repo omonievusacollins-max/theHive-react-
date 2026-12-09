@@ -21,6 +21,8 @@ import {useCart} from '../../Context/CartProvider'
 import { capitalizeWords } from '../../Utils/capitalizeFirstWords.js';
 import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal} from  '../../Utils/cartMath.js'
 
+
+
 function Cart(){
   // Mathematics SubTotal, Total, Qty, and more
   const extras = useExtras()
@@ -89,7 +91,7 @@ function Cart(){
       </div>
       
       <NavLink to="/Checkout" className="checkoutNav">
-        <Button text={'Go to Checkout'}/>
+        <Button text={'Go to Checkout'} onClick={() => seedZone()}/>
         {/*<button className="checkoutBtn">
           Go to Checkout 
           <img src="/assets/arrowRight.svg" alt="forwardArrow"/>

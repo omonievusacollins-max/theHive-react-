@@ -1,7 +1,9 @@
 .checkoutBody{
   background: white;
   width: 100vw;
-  height: 100vh;
+  height: 100%;
+  border: 1px solid blue;
+  padding-bottom: 80px;
 }
 .orderType{
   width: calc(100% - 20px);
