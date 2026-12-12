@@ -22,42 +22,6 @@ function Menu(){
   
   const menu = useMenu()
   const Menu = Object.entries(menu)
-  
-  // FUNCTION TO ADD ITEM TO CART
-  // const addToCart = (itemId) => {
-    
-  //   // Find the tapped item
-  //   const allItems = Menu.flatMap(([, items]) => items)
-  //   const menuItem = allItems.find(e => e.id === itemId)
-  //   if(!menuItem) return // bad id: stop, change nothing
-    
-  //   // Build the cart line for this item
-  //   const line = {
-  //     itemId: menuItem.id,
-  //     name: menuItem.name,
-  //     price: menuItem.price,
-  //     category: menuItem.category,
-  //     qty: 1,
-  //     lineId: `${itemId}|||`
-  //   }
-    
-  //   // Read the saves cart (fallback to an empty array)
-  //   const cart = JSON.parse(localStorage.getItem('hive-cart') || "[]");
-    
-  //   let newCart;
-  //   // Decide to merge into an existing cart or create a new one
-  //   const alreadyInCart = cart.some(e => e.lineId === line.lineId);
-    
-  //   if(alreadyInCart) {
-  //     newCart = cart.map(l => l.lineId === line.lineId ? {...l, qty: l.qty + 1} : l)
-  //   }else{
-  //     newCart = [...cart, line]
-  //   }
-  //   // Save and log
-  //   localStorage.setItem('hive-cart', JSON.stringify(newCart))
-  //   console.log(newCart)
-  // }
-  
   const {addToCart} = useCart()
   
   // Filter menu with search and category pill

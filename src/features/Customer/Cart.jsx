@@ -91,7 +91,7 @@ function Cart(){
       </div>
       
       <NavLink to="/Checkout" className="checkoutNav">
-        <Button text={'Go to Checkout'} onClick={() => seedZone()}/>
+        <Button text={'Go to Checkout'} />
         {/*<button className="checkoutBtn">
           Go to Checkout 
           <img src="/assets/arrowRight.svg" alt="forwardArrow"/>

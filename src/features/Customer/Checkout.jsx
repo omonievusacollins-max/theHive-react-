@@ -26,9 +26,13 @@ const icons = {
 
 // Utils
 import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal} from  '../../Utils/cartMath.js'
+import {isInputValid} from   '../../Utils/isValid.js'
 
 function Checkout(){
   const [orderType, setOrderType] = usePersistenceState("pickup", []);
+  const [userName, setUserName] = useState('');
+  const [phoneNo, setphoneNo] = useState('')
+  
   const {cart, updateQty, removeLine} = useCart()
 const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
   
@@ -55,7 +59,7 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
           
           <label for="Customer name"> Who's eating ?</label>
           
-          <input type="text" name="Customer name" placeholder="Collins Omonievusa"/>
+          <input type="text" name="Customer name" placeholder="Collins Omonievusa" onChange={(e)=> setUserName(e.target.value)}/>
           
         </div>
         
@@ -64,7 +68,7 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
           
           <label for="Customer name">Contact number</label>
           
-          <input type="Number" name="phone number" placeholder="08104900678"/>
+          <input type="Number" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value)}/>
           
         </div>
         
@@ -135,7 +139,7 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
       </div>
       
       <NavLink to="/OrderSuccess" className="checkoutNav">
-        <Button text={'Place order'} iconSrc={icons.forwardArrow}/>
+        <Button text={'Place order'} iconSrc={icons.forwardArrow} onClick={() => isInputValid(userName)}/>
       </NavLink>
 
     </div>
