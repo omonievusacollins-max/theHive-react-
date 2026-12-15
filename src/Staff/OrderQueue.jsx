@@ -28,7 +28,7 @@ function OrderQueue({ toggleDisplay, orderDetails}) {
             <div className='topBar'>
                 <div className="day-total" style={{ display: ordersForDay.length === 0 ? 'none' : '' }}>
                 {/* <span>Total for {selectedDate}: </span> */}
-                <span style={{fontWeight: 'bold'}, {fontSize: '20px'}}>₦{visibility === true ? dayTotal : '****'}</span>
+                <span style={{fontWeight: 'bold', fontSize: '20px'}}>₦{visibility === true ? dayTotal : '****'}</span>
 
                 <img className='visibility' src={visibility === true ? './assets/visibility.svg' : './assets/visibilityOff.svg'} alt="" onClick={ () => setVisibility( prev => !prev)}/>
 
