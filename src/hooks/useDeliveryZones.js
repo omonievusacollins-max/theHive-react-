@@ -2,25 +2,27 @@ import { useState, useEffect } from 'react';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../services/firebase.js';
 
-function deliveryZones() {
-    const [zone, setZone] = useState([]);
+export function useDeliveryZones() {
+    const [zones, setZones] = useState([]);
 
     useEffect(() => {
         const unsubscribe = onSnapshot(collection(db, "deliveryZones"), (snapshot) => {
-            const zones = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-              .filter(extra => extra.available === true);
-            setExtraItems(zones);
+            const area = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+              .filter(zone => zone.available === true);
+            setZones(area);
         });
         return () => unsubscribe();
     }, []);
+    
+    console.log(`zones: ${zones}`)
 
-    const extras = extraItems.reduce((acc, item) => {
-        if (!acc[item.category]) acc[item.category] = [];
-        acc[item.category].push(item);
+    const zoneList = zones.reduce((acc, item) => {
+        if (!acc[item.name]) acc[item.name] = [];
+        acc[item.name].push(item);
         return acc;
     }, {});
-    return extras;
+    return zoneList;
 
 }
 
-export default deliveryZones;
+// export default useDeliveryZones;
