@@ -22,6 +22,10 @@ export function cartSubtotal(cart) {
   return (cart ?? []).reduce((sum, l)=> sum + (l.price * l.qty), 0)
   // add up lineTotal for each line
 }
-export function cartTotal(cart){
-  return cartSubtotal(cart) + cartExtraTotal(cart)
+export function deliveryCalc(zones, selectedZone){
+  const pickedZone = zones.find(zone => zone.id === selectedZone) ?? {}
+  return pickedZone.fee ?? 0
+}
+export function cartTotal(cart, deliveryFee){
+  return cartSubtotal(cart) + cartExtraTotal(cart) + deliveryFee
 }

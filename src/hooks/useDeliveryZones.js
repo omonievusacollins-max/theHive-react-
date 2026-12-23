@@ -13,15 +13,10 @@ export function useDeliveryZones() {
         });
         return () => unsubscribe();
     }, []);
-    
-    console.log(`zones: ${zones}`)
 
-    const zoneList = zones.reduce((acc, item) => {
-        if (!acc[item.name]) acc[item.name] = [];
-        acc[item.name].push(item);
-        return acc;
-    }, {});
-    return zoneList;
+    const zone = zones.sort((a, b) => a.order - b.order)
+    .filter(item => item.available === true)
+    return zone;
 
 }
 

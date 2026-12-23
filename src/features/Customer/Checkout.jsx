@@ -25,8 +25,9 @@ const icons = {
 }
 
 // Utils
-import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal} from  '../../Utils/cartMath.js'
-import {isInputValid} from   '../../Utils/isValid.js'
+import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal, deliveryCalc} from  '../../Utils/cartMath.js'
+import {isInputValid, isPhoneValid} from   '../../Utils/validateInput.js';
+import {useDeliveryZones} from '../../hooks/useDeliveryZones'
 
 function Checkout(){
   const [orderType, setOrderType] = usePersistenceState("pickup", []);
@@ -35,7 +36,22 @@ function Checkout(){
   
   const {cart, updateQty, removeLine} = useCart()
 const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
-  
+
+// ZONES
+const deliveryZones = useDeliveryZones() ?? []
+const zones = Object.values(deliveryZones).flat()
+.filter(item => item.available === true)
+.sort((a, b) => a.order - b.order);
+const [selectedZone, setSelectedZone] = useState('');
+const deliveryFee = deliveryCalc(zones, selectedZone)
+const appliedFee = orderType === 'delivery' ? deliveryFee : 0
+
+function handleInputValidation(userName, phoneNo){
+  isInputValid(userName)
+  isPhoneValid(phoneNo)
+}
+
+
   return(
     <div className="checkoutBody">
       <div className="orderType">
@@ -88,23 +104,19 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
               <div className="deliveryZones">
                 <p>Delivery Zones</p>
                 <div className="locationAndPrice">
-                  {/*<div>
-                    <p>Location</p>
-                    <p>Price</p>
-                  </div>*/}
-                  <select>
-                    <option>Bdpa - N1500</option>
-                    <option>Adolor - N1000</option>
-                    <option>Osasogie - N700</option>
-                    <option>Ekosodin - N1500</option>
-                    <option>Uniben - 1000</option>
-                  </select>
-                  {
                   
-                    
+                  <select onChange ={(e) => setSelectedZone(e.target.value)}>
+                    <option value='none'>Zone</option>
+                   {
+                   zones.map(zone => (
+                   <option key={zone.id} value={zone.id}>{zone.name}</option>
+                  ))
                   }
+                  </select>
+                  
                 </div>
               </div>
+              
               <input type="text" placeholder='Adress'/>
               <div>
                 
@@ -125,22 +137,23 @@ const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
           <p>N{cartSubtotal(cart)}</p>
         </div>
         <hr/>
+        {orderType === 'delivery' && 
         <div>
           <p>Delivery</p>
-          <p>N1500</p>
-        </div>
-        <div>
+          <p>{deliveryFee}</p>
+        </div>}
+        {<div>
           <p>Extras</p>
           <p>{cartExtraTotal(cart)}</p>
-        </div>
+        </div>}
         <div>
           <p>Total</p>
-          <p>{cartTotal(cart)}</p>
+          <p>{cartTotal(cart, appliedFee)}</p>
         </div>
       </div>
       
       <NavLink to="/OrderSuccess" className="checkoutNav">
-        <Button text={'Place order'} iconSrc={icons.forwardArrow} onClick={() => isInputValid(userName)}/>
+        <Button text={'Place order'} iconSrc={icons.forwardArrow} onClick={() => handleInputValidation()}/>
       </NavLink>
 
     </div>

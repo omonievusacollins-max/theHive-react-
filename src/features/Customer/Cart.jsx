@@ -85,17 +85,14 @@ function Cart(){
           <hr className="hr"/>
           <div className="totalContainer">
             <p>Total</p>
-            <p>N{cartTotal(cart)}</p>
+            <p>N{cartTotal(cart, 0)}</p>
           </div>
         </div>
       </div>
       
       <NavLink to="/Checkout" className="checkoutNav">
         <Button text={'Go to Checkout'} />
-        {/*<button className="checkoutBtn">
-          Go to Checkout 
-          <img src="/assets/arrowRight.svg" alt="forwardArrow"/>
-        </button>*/}
+        
       </NavLink>
       
       <CustomizeModal openModal={open} setOpenModal={setOpen} selectedLine={line} modalHeader={modalItem} extras={extras} qty={extraQty}/>
