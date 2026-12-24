@@ -39,7 +39,6 @@ function CustomizeModal({openModal, setOpenModal, selectedLine, modalHeader, ext
         const newLine = updateLine(selectedLine.lineId,{spice: spice==='no spice' ? null : spice, extras: chosenExtras, note: note})
         // console.log(`newLine: ${newLine}`)
         setOpenModal('closed')
-        //console.log(`spice: ${spice}`)
   }
   //console.log(cart)
   
