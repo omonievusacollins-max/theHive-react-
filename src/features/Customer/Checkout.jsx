@@ -59,7 +59,8 @@ function handleSubmit(e){
     e.preventDefault()
     return
   }
-  if(!isZoneValid(selectedZone)){
+  
+  if(orderType === 'delivery' && !isZoneValid(selectedZone)){
     alert('Please select a delivery zone')
     e.preventDefault()
     return
