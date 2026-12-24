@@ -26,7 +26,7 @@ const icons = {
 
 // Utils
 import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal, deliveryCalc} from  '../../Utils/cartMath.js'
-import {isInputValid, isPhoneValid} from   '../../Utils/validateInput.js';
+import {isInputValid, isPhoneValid, isZoneValid} from   '../../Utils/validateInput.js';
 import {useDeliveryZones} from '../../hooks/useDeliveryZones'
 
 function Checkout(){
@@ -44,11 +44,26 @@ const zones = Object.values(deliveryZones).flat()
 .sort((a, b) => a.order - b.order);
 const [selectedZone, setSelectedZone] = useState('');
 const deliveryFee = deliveryCalc(zones, selectedZone)
-const appliedFee = orderType === 'delivery' ? deliveryFee : 0
+const appliedFee = orderType === 'delivery' ? deliveryFee : 0;
+console.log(selectedZone)
 
-function handleInputValidation(userName, phoneNo){
-  isInputValid(userName)
-  isPhoneValid(phoneNo)
+function handleSubmit(e){
+  if(!isInputValid(userName)){
+    alert('Pls insert name')
+    e.preventDefault()
+    return
+  }
+
+  if(!isPhoneValid(phoneNo)){
+    alert('Insert a Valid Phone number')
+    e.preventDefault()
+    return
+  }
+  if(!isZoneValid(selectedZone)){
+    alert('Please select a delivery zone')
+    e.preventDefault()
+    return
+  }
 }
 
 
@@ -152,9 +167,10 @@ function handleInputValidation(userName, phoneNo){
         </div>
       </div>
       
-      <NavLink to="/OrderSuccess" className="checkoutNav">
-        <Button text={'Place order'} iconSrc={icons.forwardArrow} onClick={() => handleInputValidation()}/>
+      <NavLink to="/OrderSuccess" className="checkoutNav" onClick={handleSubmit}>
+        <Button text={'Place order'} iconSrc={icons.forwardArrow}/>
       </NavLink>
+
 
     </div>
   )
