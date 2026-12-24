@@ -26,13 +26,14 @@ const icons = {
 
 // Utils
 import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal, deliveryCalc} from  '../../Utils/cartMath.js'
-import {isInputValid, isPhoneValid, isZoneValid} from   '../../Utils/validateInput.js';
+import {isInputValid, isPhoneValid, isZoneValid, isAdressValid} from   '../../Utils/validateInput.js';
 import {useDeliveryZones} from '../../hooks/useDeliveryZones'
 
 function Checkout(){
   const [orderType, setOrderType] = usePersistenceState("pickup", []);
   const [userName, setUserName] = useState('');
   const [phoneNo, setphoneNo] = useState('')
+  const [address, setAddress] = useState('')
   
   const {cart, updateQty, removeLine} = useCart()
 const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
@@ -45,7 +46,6 @@ const zones = Object.values(deliveryZones).flat()
 const [selectedZone, setSelectedZone] = useState('');
 const deliveryFee = deliveryCalc(zones, selectedZone)
 const appliedFee = orderType === 'delivery' ? deliveryFee : 0;
-console.log(selectedZone)
 
 function handleSubmit(e){
   if(!isInputValid(userName)){
@@ -62,6 +62,12 @@ function handleSubmit(e){
   
   if(orderType === 'delivery' && !isZoneValid(selectedZone)){
     alert('Please select a delivery zone')
+    e.preventDefault()
+    return
+  }
+  
+  if(orderType === 'delivery' && !isAdressValid(address)){
+    alert('Please insert Address')
     e.preventDefault()
     return
   }
@@ -133,7 +139,7 @@ function handleSubmit(e){
                 </div>
               </div>
               
-              <input type="text" placeholder='Adress'/>
+              <input type="text" placeholder='Adress' onChange={(e)=> setAddress(e.target.value)}/>
               <div>
                 
               </div>
