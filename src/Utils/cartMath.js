@@ -1,6 +1,6 @@
 export function extrasTotal(line) {
   // sum of line.extras prices
-  const extra = line.extras ?? ''
+  const extra = line.extras ?? []
   const extrasPrice = extra.map(item => Number(item.price)).reduce((acc, num) => acc + num, 0)
   return extrasPrice
 }
