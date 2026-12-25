@@ -174,7 +174,7 @@ function handleSubmit(e){
         </div>
       </div>
       
-      <NavLink to="/OrderSuccess" className="checkoutNav" onClick={handleSubmit}>
+      <NavLink to="/OrderSucess" className="checkoutNav" onClick={handleSubmit}>
         <Button text={'Place order'} iconSrc={icons.forwardArrow}/>
       </NavLink>
 

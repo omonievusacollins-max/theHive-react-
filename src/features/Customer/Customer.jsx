@@ -11,6 +11,7 @@ import MenuPage from './Menu'
 import CartPage from './Cart'
 import CheckoutPage from './Checkout'
 import OrderPage from './Order'
+import OrderSucessPage from './OrderSucess'
 
 // Components
 import BottomNav from './Component/BottomNav'
@@ -23,6 +24,7 @@ const TITLES = {
   "/Cart": "Cart",
   "/Checkout": "Checkout",
   "/Orders": "Orders",
+  "/OrderSucess": "/OrderSucess" 
 };
 
 // Customer function
@@ -44,6 +46,7 @@ function Customer(){
         <Route path="/Cart" element={<CartPage/>}/>
         <Route path="/Checkout" element={<CheckoutPage/>}/>
         <Route path="/Order" element={<OrderPage/>}/>
+        <Route path="/OrderSucess" element={<OrderSucessPage/>}/>
       </Routes>
         
       <BottomNav/>
