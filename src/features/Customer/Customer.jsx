@@ -29,14 +29,14 @@ const TITLES = {
 
 // Customer function
 function Customer(){
-    const {pathName} = useLocation()
+    const {pathname} = useLocation()
   return(
     <CartProvider>
     <div className="body">
       <header className="logoContainer">
         <div>
           <img src={logo} alt="logo"/>
-          <p>{TITLES[pathName]}</p>
+          <p>{TITLES[pathname]}</p>
         </div>
         <img src={avatar} alt="logo"/>
       </header>
