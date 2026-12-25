@@ -97,7 +97,7 @@ function handleSubmit(e){
           
           <label for="Customer name"> Who's eating ?</label>
           
-          <input type="text" name="Customer name" placeholder="Collins Omonievusa" onChange={(e)=> setUserName(e.target.value)}/>
+          <input type="text" name="Customer name" placeholder="Collins Omonievusa" onChange={(e)=> setUserName(e.target.value.trim())}/>
           
         </div>
         
@@ -106,7 +106,7 @@ function handleSubmit(e){
           
           <label for="Customer name">Contact number</label>
           
-          <input type="Number" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value)}/>
+          <input type="Number" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value.trim())}/>
           
         </div>
         
