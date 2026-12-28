@@ -39,10 +39,7 @@ function Checkout(){
 const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
 
 // ZONES
-const deliveryZones = useDeliveryZones() ?? []
-const zones = Object.values(deliveryZones).flat()
-.filter(item => item.available === true)
-.sort((a, b) => a.order - b.order);
+const zones = useDeliveryZones()
 const [selectedZone, setSelectedZone] = useState('');
 const deliveryFee = deliveryCalc(zones, selectedZone)
 const appliedFee = orderType === 'delivery' ? deliveryFee : 0;

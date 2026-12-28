@@ -8,15 +8,14 @@ export function useDeliveryZones() {
     useEffect(() => {
         const unsubscribe = onSnapshot(collection(db, "deliveryZones"), (snapshot) => {
             const area = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-              .filter(zone => zone.available === true);
+                .sort((a, b) => a.order - b.order)
+                .filter(zone => zone.available === true);
             setZones(area);
         });
         return () => unsubscribe();
     }, []);
 
-    const zone = zones.sort((a, b) => a.order - b.order)
-    .filter(item => item.available === true)
-    return zone;
+    return zones;
 
 }
 
