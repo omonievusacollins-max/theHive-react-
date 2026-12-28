@@ -18,14 +18,14 @@ const icons = {
     brown: '/assets/DeliveryScooterBrown.svg'
   },
   pickup:{
-    white: 'assets/PickupCartWhite.svg',
-    brown: 'assets/PickupCart.svg'
+    white: '/assets/PickupCartWhite.svg',
+    brown: '/assets/PickupCart.svg'
   },
   forwardArrow: '/assets/arrowRight.svg'
 }
 
 // Utils
-import {cartSubtotal, extrasTotal, cartExtraTotal, cartTotal, deliveryCalc} from  '../../Utils/cartMath.js'
+import {cartSubtotal, cartExtraTotal, cartTotal, deliveryCalc} from  '../../Utils/cartMath.js'
 import {isInputValid, isPhoneValid, isZoneValid, isAdressValid} from   '../../Utils/validateInput.js';
 import {useDeliveryZones} from '../../hooks/useDeliveryZones'
 
