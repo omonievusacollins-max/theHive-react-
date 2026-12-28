@@ -32,7 +32,6 @@ export function CartProvider({children}){
     
     setCart(prev =>{
       const alreadyInCart = prev.some(e => e.lineId === line.lineId);
-      console.log(`prev: ${prev}`)
       if(alreadyInCart){
         return prev.map(l => l.lineId === line.lineId ? {...l, qty: l.qty + 1} : l)
       }else{
@@ -58,7 +57,6 @@ export function CartProvider({children}){
       if(twin){
       return prev.map(item => item.lineId === newId ? {...item, qty: item.qty + oldLine.qty} : item)
        .filter(item => item.lineId !== oldLine.lineId)
-      console.log(`twinny${JSON.stringify(twinny)}`)
       }
       return prev.map(item => item.lineId === lineId ? ({...item, ...choices, lineId: buildLineId(item.itemId, choices)}) : item)
       
