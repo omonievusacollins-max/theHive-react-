@@ -92,7 +92,7 @@ function handleSubmit(e){
           
           <img src="/assets/Contact.svg" alt="avatar"/>
           
-          <label for="Customer name"> Who's eating ?</label>
+          <label htmlFor="Customer name"> Who's eating ?</label>
           
           <input type="text" name="Customer name" placeholder="Collins Omonievusa" onChange={(e)=> setUserName(e.target.value.trim())}/>
           
@@ -101,7 +101,7 @@ function handleSubmit(e){
         <div className="numberContainer inputContainer">
           <img src="/assets/Phone.svg" alt="avatar"/>
           
-          <label for="Customer name">Contact number</label>
+          <label htmlFor="phone number">Contact number</label>
           
           <input type="tel" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value.trim().replace(/\s/g, ''))}/>
           
