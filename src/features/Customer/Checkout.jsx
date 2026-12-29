@@ -34,9 +34,6 @@ function Checkout(){
   const [userName, setUserName] = useState('');
   const [phoneNo, setphoneNo] = useState('')
   const [address, setAddress] = useState('')
-  
-  const {cart, updateQty, removeLine} = useCart()
-const subtotal = cart.reduce((sum, l)=> sum + l.price * l.qty, 0)
 
 // ZONES
 const zones = useDeliveryZones()
