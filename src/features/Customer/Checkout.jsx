@@ -34,6 +34,8 @@ function Checkout(){
   const [userName, setUserName] = useState('');
   const [phoneNo, setphoneNo] = useState('')
   const [address, setAddress] = useState('')
+  
+  const {cart} = useCart()
 
 // ZONES
 const zones = useDeliveryZones()
