@@ -103,7 +103,7 @@ function handleSubmit(e){
           
           <label for="Customer name">Contact number</label>
           
-          <input type="tel" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value.trim())}/>
+          <input type="tel" name="phone number" placeholder="08104900678" onChange={(e)=> setphoneNo(e.target.value.trim().replace(/\s/g, ''))}/>
           
         </div>
         
