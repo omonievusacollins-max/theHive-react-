@@ -28,7 +28,7 @@ import './App.css';
 import {useState} from 'react';
 // import menu from '../src/components/Table/menu.json';
 // import EditModal from './components/Modals/EditModal';
-import Staff from '../src/features/Staff/NewStaff.jsx'
+import Staff from './features/Staff/NewStaff.jsx'
 //import Admin from './features/Admin/Admin.jsx'
 // Authentication
 import { onAuthStateChanged } from 'firebase/auth';
@@ -89,7 +89,7 @@ function App() {
     />
     {/* {user ? <Staff /> : <OwnerLogin />}; */}
     {/*user ? <Admin/> : <OwnerLogin />*/}
-    {/*<Customer/>*/}
+    {/* <Customer/> */}
     <Staff/>
     
     </>
