@@ -3,6 +3,7 @@ import {useState} from "react" // import useState
 // Import Components
 import CategoryPill from './Component/CategoryPill'
 import SearchBar from '../../components/Inputs/SearchBar';
+import Banner from './Component/Banner'
 
 // import UTILS
 import { capitalizeWords } from '../../Utils/capitalizeFirstWords.js';
@@ -10,6 +11,7 @@ import { capitalizeWords } from '../../Utils/capitalizeFirstWords.js';
 // Import Hooks
 import useMenu from '../../hooks/useMenu.js'
 import usePersistenceState from '../../hooks/usePersistenceState'
+import {useLocation} from "react-router-dom"
 
 // import Context
 import {useCart} from '../../Context/CartProvider';
@@ -18,11 +20,11 @@ import {useCart} from '../../Context/CartProvider';
 const happyBurger = '/assets/newlyCroppedHappyBurger.png'
 const addBtn = '/assets/figma.svg'
 
-function Menu(){
-  
+function Menu({showChild = true}){
+  console.log(useLocation())
   const menu = useMenu()
   const Menu = Object.entries(menu)
-  const {addToCart} = useCart()
+  const {addToCart} = useCart();
   
   // Filter menu with search and category pill
   const [selectedCategory, setSelectedCategory] = usePersistenceState('all');
@@ -48,18 +50,7 @@ function Menu(){
     
   return(
     <div>
-      <div className="banner">
-          <img src={happyBurger} alt="A happy smiling burger" className="happyBurger"/>
-          <div className="taste">
-            <span>Fast</span>
-            <span>&middot;</span>
-            <span>Fresh</span>
-            <span>&middot;</span>
-            <span>Creamy</span>
-          </div>
-          <h1>Order Tasty, <br/> Take home, Delivery</h1>
-          <p>Authentic Benin sharwarmas, creamy stir-fry <br/> pasta, and juicy flame burger</p>
-      </div>
+      {showChild && <Banner/>}
       <div className="searchContainer">
         <SearchBar 
           placeholder={'what are you craving'}
